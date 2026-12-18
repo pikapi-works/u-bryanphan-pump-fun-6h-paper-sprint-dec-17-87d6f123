@@ -304,6 +304,138 @@ export interface Params {
   probeSol: number;
 }
 
+// Parameter-by-parameter review for the Dec-17 edition, written
+// 2026-12-18 against the settled Dec-15 board (ours 406/3581 at
+// +1.52%, top three +153%/+102%/+85%). Only bankShare changes;
+// every other value below was re-read and deliberately kept, and
+// the reasoning for keeping it is recorded here so the next
+// edition can tell a considered constant from an inherited one.
+//
+// maxAge 4: only launches in their first four slots are bought.
+// A curve that needed longer to look organic is usually being
+// distributed into late buyers, and the Dec-15 winners' fill
+// counts say breadth across fresh launches beats patience on
+// one maturing curve. Widening this is a candidate next lever,
+// but not together with the bank change.
+//
+// minDevBuySol 0.4 / maxDevBuySol 3.0: the creator must have
+// real money in, but not whale money. Below the floor the
+// create is a throwaway; above the ceiling the creator is the
+// market and our exit depends on their mood. Both bounds held
+// up across the settled editions: our losses came from exits,
+// not from creators who never committed.
+//
+// minBuyers 4 / maxBuyers 9: distinct outside buyers. Under
+// four is one wallet talking to itself. Over nine in the first
+// slots is usually a bundled snipe cluster that exits in one
+// block, and being their exit liquidity is the classic way a
+// paper bot donates its stake. The winners traded far more
+// coins than we did, but breadth of coins is not the same as
+// accepting clustered buyers on each coin.
+//
+// minNetSol 0.42: net inflow since creation must clear a floor
+// before the curve quote means anything. This is the filter
+// that keeps the bot out of dead launches where the only flow
+// is its own order moving the price against itself.
+//
+// maxSellShare 0.35: sells may be at most about a third of
+// buys by the time we enter. Some selling is healthy churn;
+// more than that in the first slots is early holders leaving
+// through the door we are about to walk in.
+//
+// maxBuyerShare 0.55: no single outside buyer may dominate
+// the inflow. A dominant buyer is a second creator in effect,
+// and their exit reprices the curve before any trailing stop
+// can react in a six-hour replay.
+//
+// minRqSol 0.3 / maxRqSol 30: the real-quote reserve band.
+// Too thin and our own order is the price move, capped by the
+// harness at one percent of reserve; too thick and the launch
+// is already mature, its easy multiple behind it.
+//
+// stakeSol 0.28 / minBuySol 0.01: per-coin stake and the
+// smallest order worth its transaction fee. With maxMain 5
+// and maxExposureSol 2.2 the book can hold five main positions
+// without any single rug costing more than a few percent of
+// the 10 SOL start. The winners' returns came from runners,
+// not from oversizing entries, so the stake stays.
+//
+// buySlipBps 10000: effectively no slippage guard beyond the
+// harness caps, because in a bonding-curve replay the quote
+// at decision time is the quote at fill time; a tight guard
+// would only convert good entries into missed ones.
+//
+// bankMult 1.18: the first pop worth realising. Round-trip
+// curve fees are about two and a half percent plus per-order
+// fees, so +18% clears the toll with room and still triggers
+// on an ordinary healthy pop rather than only on a runner.
+// Lower would bank noise; higher would bank almost nothing.
+//
+// bankShare 0.5: THE change this edition. Dec-15 banked 0.80
+// and Dec-16 raised it to 0.85 on the theory that protecting
+// realised profit beats variance. The settled board refuted
+// that: +1.52% protected, 406th place, $0. Half now banks at
+// +18% and half runs. Half is chosen over a quarter because
+// the above-cash qualification still matters — a book that
+// gives back every pop takes nothing — and over three
+// quarters because the runner must be large enough that a
+// graduation actually moves the book toward the paid places.
+//
+// midMult 1.5 / midShare 0.4: near +50% the runner sells down
+// again, converting part of the option into cash while the
+// quote exists. With a fatter runner this tier matters more,
+// not less: it is where a good-but-not-graduating coin pays.
+//
+// stopShare 0.74: hard stop at -26%. Below that the launch
+// has failed and waiting only pays fees. The Dec-15 book's
+// max drawdown was small, so the stop is not what kept us
+// mid-field; tightening it would cut runners on wobbles.
+//
+// maxHold 11: eleven-slot time stop. A launch that has not
+// popped in eleven slots is not about to, and the slot budget
+// is better spent on the next fresh launch. This is also what
+// keeps the coin count climbing toward guardrail coverage.
+//
+// runnerStopShare 0.95 / runnerTrailShare 0.55: the runner
+// rides a breakeven-ish stop at 95% of cost and a 55%
+// trailing stop off peak close value. Wide, deliberately:
+// ordinary curve wobbles are violent, and a tight trail
+// converts every runner into a banked pop, which is exactly
+// the shape the settled board says cannot win.
+//
+// runnerHold 600: the runner may live far beyond the main
+// time stop, because graduations take longer than pops and
+// the six-hour window is the real deadline, not our patience.
+//
+// tp2Mult 2 / tp5Mult 5 / tpShare 0.35: at 2x and 5x cost the
+// runner sells down by tpShare each time. Even a variance
+// book should convert some of a 5x into cash; the remaining
+// slice is pure option on whatever comes after graduation.
+//
+// maxAdds 1 / addSol 0.07 / addStep 0.2 / addMinFlowSol 0.5:
+// at most one small pyramid add, only into confirmed strength
+// with net inflow still positive. Averaging down is banned by
+// construction; adding into strength is how a runner position
+// grows without a second entry decision.
+//
+// maxMain 5 / maxExposureSol 2.2 / ddCapShare 0.18: position
+// count cap, total exposure cap, and a drawdown budget that
+// halts new main entries if estimated equity falls too far
+// under the start. Together with the harness reserve cap, no
+// single rug and no bad hour can kill the book outright.
+//
+// targetCoins 24 / paceSecs 5h / probeSol 0.02: guardrail
+// pacing. At least twenty coins must round-trip, so tiny
+// probes keep coverage climbing in a quiet window without
+// forcing bad main trades just to satisfy the count.
+//
+// What would change my mind next edition: if this book again
+// lands mid-field with a small positive return, the bank was
+// not the binding constraint and the next lever is entry
+// breadth — wider maxAge or a lower minNetSol — toward the
+// winners' fill counts. If it lands negative with a fat tail
+// that gave back, the trail tightens instead. Either way the
+// result will be readable because only one lever moved.
 export const DEFAULT_PARAMS: Params = {
   maxAge: 4,
   minDevBuySol: 0.4,
