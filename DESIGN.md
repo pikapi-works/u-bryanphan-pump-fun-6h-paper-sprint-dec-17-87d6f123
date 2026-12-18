@@ -35,6 +35,36 @@ One lever at a time: if the fatter runner still misses the
 paid places, the next change is entry selectivity toward
 the winners' fill counts, not another bank tweak.
 
+## Risks of the fatter runner, stated plainly
+
+A 50% runner gives back more in the windows where the pop
+was the whole move. Some editions that would have posted a
+small positive under an 85% bank will post near zero or
+negative under this one, and a negative book fails the
+above-cash qualification just as surely as a mid-field
+positive fails to reach the paid places. That trade is
+accepted on purpose: the qualification only matters if the
+book is also near the top, and the settled boards show a
+protected book is never near the top.
+
+The second risk is fee drag. A runner that round-trips
+through the trailing stop pays curve fees on a slice twice
+the size of the old 15% runner, and in a choppy window
+several runners can each pay that toll. The mid tier at
++50% and the 2x/5x sell-downs exist partly to convert
+runner value into cash before the trail has to, which
+limits how much of a genuine move is ever sold at the
+trail price.
+
+The third risk is misreading the result. One six-hour
+window is one draw from a fat-tailed distribution; a win
+would not prove 0.50 is optimal and a loss would not prove
+0.85 was right. What one window can show is the shape:
+whether the book's return distribution now has a tail in
+the range the paid places require, or whether entry
+breadth — the winners' hundreds of fills against our
+dozens — is the binding constraint to move next.
+
 ## Determinism
 
 No clock beyond the batch stream, no randomness, no I/O,
