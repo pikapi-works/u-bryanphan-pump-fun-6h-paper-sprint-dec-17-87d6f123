@@ -102,6 +102,7 @@ In short: protect the qualification with half, buy the
 tail with the other half, and let the settled board —
 not the theory that produced four mid-field finishes —
 decide whether the next lever is breadth or the trail.
+That is the whole edition: one lever, honestly measured.
 
 ## Determinism
 
