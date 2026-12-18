@@ -98,6 +98,11 @@ doubling-plus the runner the old shape allowed. If the
 shape proves close, the bank can walk down in steps;
 jumping straight to a quarter would confound the read.
 
+In short: protect the qualification with half, buy the
+tail with the other half, and let the settled board —
+not the theory that produced four mid-field finishes —
+decide whether the next lever is breadth or the trail.
+
 ## Determinism
 
 No clock beyond the batch stream, no randomness, no I/O,
