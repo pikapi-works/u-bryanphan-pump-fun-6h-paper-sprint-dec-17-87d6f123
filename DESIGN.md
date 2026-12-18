@@ -65,6 +65,27 @@ the range the paid places require, or whether entry
 breadth — the winners' hundreds of fills against our
 dozens — is the binding constraint to move next.
 
+## Reading the next board
+
+When this edition settles, three numbers decide the next
+lever. First, rank against field size: inside the top one
+percent means the shape is close and tuning is worthwhile;
+another mid-field finish means shape was never the binding
+constraint. Second, return against the tenth-place return:
+the gap to the last paid place is the honest distance,
+not the gap to first. Third, fills and distinct mints
+against the winners': if they again trade five times our
+breadth, entry filters widen next, whatever the bank did.
+
+A small positive return with a fat runner that gave back
+would argue for a tighter trail, not a bigger bank. A
+negative return with no runner ever reaching the mid tier
+would argue the entries, not the exits, are selecting
+launches that pop once and die. A top-ten finish would
+argue for leaving everything alone and letting the same
+shape draw again, because one window cannot distinguish
+a good shape from a lucky draw.
+
 ## Determinism
 
 No clock beyond the batch stream, no randomness, no I/O,
