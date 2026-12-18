@@ -86,6 +86,18 @@ argue for leaving everything alone and letting the same
 shape draw again, because one window cannot distinguish
 a good shape from a lucky draw.
 
+## Why not bank a quarter instead
+
+A 25% bank would fatten the tail further, but it also
+makes finishing above cash depend almost entirely on
+runners surviving their trails. The Dec-15 winners kept
+selective momentum books, not lottery books: hundreds of
+fills, wide mint coverage, drawdowns that stayed bounded.
+Half banked keeps this edition in that family while still
+doubling-plus the runner the old shape allowed. If the
+shape proves close, the bank can walk down in steps;
+jumping straight to a quarter would confound the read.
+
 ## Determinism
 
 No clock beyond the batch stream, no randomness, no I/O,
